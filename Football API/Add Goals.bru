@@ -1,0 +1,24 @@
+meta {
+  name: Add Goals
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/api/match/3/goals
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "team_id": 1,
+    "player_id": 1 ,
+    "minute": 90,
+    "type": "regular"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

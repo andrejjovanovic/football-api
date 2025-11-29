@@ -1,0 +1,25 @@
+[project]
+name = "football_backend"
+version = "0.1.0"
+description = "Football data backend"
+dependencies = [
+    "flask",
+    "flask-sqlalchemy",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "pytest",
+    "black",
+    "flake8",
+    "mypy",
+    "isort",
+    "flask-migrate>=4.1.0",
+    "pycountry",
+    "pycountry-convert"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

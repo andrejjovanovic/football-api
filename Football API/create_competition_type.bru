@@ -1,0 +1,21 @@
+meta {
+  name: Create Competition Type
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/competitions/types
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Intercontinental Cup"
+  }
+}

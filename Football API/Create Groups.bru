@@ -1,0 +1,21 @@
+meta {
+  name: Create Groups
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/phases/2/groups
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "B"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

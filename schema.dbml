@@ -1,0 +1,161 @@
+Table competition_types {
+  id integer [primary key, increment]
+  name varchar(50) [unique]
+}
+
+Table competitions {
+  id integer [primary key, increment]
+  type_id integer
+  year integer
+  settings jsonb
+  indexes {
+    (type_id, year)
+  }
+}
+
+Table teams {
+  id integer [primary key, increment]
+  name varchar(100)
+  logo_url varchar(500)
+}
+
+Table players {
+  id integer [primary key, increment]
+  name varchar(100)
+  team_id integer
+  position varchar(20)
+}
+
+Table competition_teams {
+  competition_id integer [pk]
+  team_id integer [pk]
+  status varchar(20)
+  indexes {
+    (competition_id)
+  }
+}
+
+Table phases {
+  id integer [primary key, increment]
+  competition_id integer
+  name varchar(50)
+  type varchar(20)
+  rules jsonb
+}
+
+Table groups {
+  id integer [primary key, increment]
+  phase_id integer
+  name varchar(10)
+}
+
+Table group_teams {
+  group_id integer [pk]
+  competition_team_id integer [pk]
+}
+
+Table matches {
+  id integer [primary key, increment]
+  competition_id integer
+  home_team_id integer
+  away_team_id integer
+  phase_id integer
+  group_id integer [null]
+  date timestamp
+  home_score integer
+  away_score integer
+  status varchar(20)
+  indexes {
+    (competition_id, phase_id)
+  }
+}
+
+Table continents {
+  id integer [primary key, increment]
+  name varchar(50) [unique]
+}
+
+Table team_continents {
+  id integer [primary key, increment]
+  team_id integer
+  continent_id integer
+  start_year integer
+  end_year integer [null]
+}
+
+Table goal_scorers {
+  id integer [primary key, increment]
+  match_id integer
+  player_id integer
+  team_id integer
+  minute integer
+  type varchar(20)
+  indexes {
+    (match_id)
+  }
+}
+
+// References
+Ref {
+  competitions.type_id > competition_types.id
+}
+
+Ref {
+  players.team_id > teams.id
+}
+
+Ref {
+  competition_teams.competition_id > competitions.id
+}
+
+Ref {
+  competition_teams.team_id > teams.id
+}
+
+Ref {
+  phases.competition_id > competitions.id
+}
+
+Ref {
+  groups.phase_id > phases.id
+}
+
+Ref {
+  matches.competition_id > competitions.id
+}
+
+Ref {
+  matches.home_team_id > teams.id
+}
+
+Ref {
+  matches.away_team_id > teams.id
+}
+
+Ref {
+  matches.phase_id > phases.id
+}
+
+Ref {
+  matches.group_id > groups.id
+}
+
+Ref {
+  team_continents.team_id > teams.id
+}
+
+Ref {
+  team_continents.continent_id > continents.id
+}
+
+Ref {
+  goal_scorers.match_id > matches.id
+}
+
+Ref {
+  goal_scorers.player_id > players.id
+}
+
+Ref {
+  goal_scorers.team_id > teams.id
+}

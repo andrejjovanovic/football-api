@@ -1,0 +1,15 @@
+meta {
+  name: Get Matches
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/phases/1/matches
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

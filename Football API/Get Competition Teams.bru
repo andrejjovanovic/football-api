@@ -1,0 +1,21 @@
+meta {
+  name: Get Competition Teams
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/competitions/1/teams
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "team_ids": [1,2,3,4]
+  }
+}
+
+settings {
+  encodeUrl: true
+}

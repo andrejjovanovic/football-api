@@ -1,0 +1,22 @@
+meta {
+  name: Add Teams to Groups
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/phases/2/teams
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "group_id": "2",
+    "competition_team_id": "8"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

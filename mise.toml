@@ -1,0 +1,5 @@
+[tools]
+uv = "latest"
+
+[tasks]
+compose = 'docker compose up -d'

@@ -1,0 +1,25 @@
+meta {
+  name: Create Competition Phase
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/competitions/1/phases
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+        "name": "Finals",
+        "type": "knockout",
+        "rules": {},
+        "order": 3
+  }
+      
+}
+
+settings {
+  encodeUrl: true
+}

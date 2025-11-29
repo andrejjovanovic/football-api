@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "name": "Football API",
+  "type": "collection",
+  "baseUrl": "http://localhost:5001",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
